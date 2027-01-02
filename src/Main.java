@@ -7,9 +7,12 @@ import java.util.Scanner;
 public class Main {
 
     static boolean isReset(int reset){
-        if(reset == CALCULATION)
+        if(reset == CALCULATION) {//계산하기를 누르면
+            isCal = true;
             return true;
+        }
         if(reset == RESET) {
+            ordercount = 0; // 현재까지 고른 모든 메뉴 초기화
             System.out.println("[SYSTEM] 초기화 되었습니다.");
             return true;
         }else return false;
@@ -30,7 +33,6 @@ public class Main {
 //            System.out.println(return_number+"숫자"+ORDERCOUNT);
             if(return_number == CALCULATION) {
                 if (ordercount > 0) { //주문이 한 건이라도 있으면 계산 가능
-                    isCal = true;
                     return CALCULATION;
                 } else {
                     System.out.println("[WARNING] 담은 메뉴가 없습니다. 메뉴를 추가해주세요.");
@@ -40,7 +42,7 @@ public class Main {
 
             if(return_number == RESET) return RESET; // RESET
             if (return_number < min || return_number > max) {
-                System.out.print("[SYSTEM] 다시 입력해주세요( -1 : 나가기, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
+                System.out.print("[SYSTEM] 다시 입력해주세요( "+RESET+" : 나가기, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
             } else break;
         }
         return return_number;
@@ -63,7 +65,7 @@ public class Main {
             new Noncoffee(6, "곡물 라떼",   3000, Size.GRANDE, Drinktype.ICE),  //7
             new Noncoffee(7, "달고나 라떼", 3000, Size.GRANDE, Drinktype.ICE),   //8
             new Noncoffee(8, "고구마 라떼", 3000, Size.GRANDE, Drinktype.ICE),  //9
-            new Coffee(9, "토피넛 라떼",    3000, Size.GRANDE, Drinktype.ICE, 0),  //10
+            new Noncoffee(9, "토피넛 라떼",    3000, Size.GRANDE, Drinktype.ICE),  //10
 
             //dessert
             new Dessert(10, "초코칩 쿠키", 2700) ,  //11
@@ -102,7 +104,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in); // 전체 메뉴 중 메뉴 선택
 
-        int drinktype_id = 0;  // size index
+        int drinktype_id = 0;  // ICE, HOT
         int shotcount = 0;     // 0 ~ 4
         int drinksize = 0;     // GRANDE, VENTI
         Drinktype drinkType;   // enum ICE or HOT
@@ -118,11 +120,11 @@ public class Main {
 //                System.out.println(m.menu_ID + "\t" + m.menu_name + "\t\t" + m.menu_price);
         }
         while (ordercount < 10){
-            // 계산하기를 눌ㄹ
+            // 계산하기
             if(isCal) break;
 
             // 메뉴 선택 UI
-            System.out.print("\n[SYSTEM] 원하는 옵션을 선택해주세요.\n( "+RESET+" : 나가기, "+CALCULATION+": 계산하기, 0 ~ "+(menuList.length-1)+" : 메뉴 ) : ");
+            System.out.print("\n[SYSTEM] 원하는 옵션을 선택해주세요.\n( "+RESET+" : 초기화, "+CALCULATION+": 계산하기, 0 ~ "+(menuList.length-1)+" : 메뉴 ) : ");
             menu_id = readNumber(sc, 0, (menuList.length)-1);
             if(isReset(menu_id)) continue;
 
@@ -134,19 +136,19 @@ public class Main {
             // Drink CLASS
             if (pickMenu instanceof Drink) { // Drink인 경우 ICE, HOT 옵션을 제공하지 않음
                 //커피, 논커피인 경우에는 ICE, HOT 옵션 제공
-                System.out.print("[SYSTEM] " + pickMenu.menu_name + "의 ICE(0) 혹은 HOT(1) 옵션을 숫자로 선택해주세요 : ");
+                System.out.print("[SYSTEM] " + pickMenu.menu_name + "의 ICE(0) 혹은 HOT(1) 옵션을 숫자로 선택해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
                 drinktype_id = readNumber(sc, 0, Drinktype.values().length-1);
                 if(isReset(drinktype_id)) continue;
 
                 // ICE, HOT 타입 초기화
                 drinkType = Drinktype.values()[drinktype_id];
 
-                System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1)) : ");
+                System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1))( "+RESET+" : 뒤로가기, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
                 drinksize = readNumber(sc, 0, Drink.maxSize);
                 if(isReset(drinksize)) continue;
 
                 if (pickMenu instanceof Coffee) {
-                    System.out.print("[SYSTEM] 샷 추가 옵션을 입력해주세요( -1 : 나가기, "+CALCULATION+" : 계산하기, 0 ~ 4 ) : ");
+                    System.out.print("[SYSTEM] 샷 추가 옵션을 입력해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+" : 계산하기, 0 ~ 4 ) : ");
                     shotcount = readNumber(sc, 0, Coffee.maxShot);
                     if(isReset(shotcount)) continue;
 
@@ -165,7 +167,7 @@ public class Main {
             }
 
             //Drink(Coffee, Non Coffee) Class, Desert Class 공통
-            System.out.print("[SYSTEM] 수량을 입력해주세요( -1 : 나가기, "+CALCULATION+" : 계산하기, 1 ~ 10) : ");
+            System.out.print("[SYSTEM] 수량을 입력해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+" : 계산하기, 1 ~ 10) : ");
             menuordercount = readNumber(sc, 1, Menu.maxMenu);
             if(isReset(menuordercount)) continue;
 

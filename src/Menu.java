@@ -4,7 +4,7 @@ public class Menu {
     //static final String brand = "edan's coffee";
     static final int maxSize = 1; // size 두개 (GRANDE, VENTI)
     static final int maxMenu = 10; // 메뉴 10개
-    int quantity = 1;
+    protected int quantity = 1;
 
     // 하위 클래스에 공통된 메뉴 이름, 가격
     int menu_ID;
