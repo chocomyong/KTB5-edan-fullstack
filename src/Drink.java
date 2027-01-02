@@ -8,7 +8,7 @@ enum Drinktype {ICE, HOT}
 public class Drink extends Menu {
     Size size;
     Drinktype drinktype;
-    static final int addprice = 1000;
+    static final int add_size_price = 1000;
 
     //    int temperature_type;
     Drink(int menu_ID, String menu_name, int menu_price, Size size, Drinktype drinktype) {
@@ -20,9 +20,14 @@ public class Drink extends Menu {
     void calSize(int sizeCount){
         Size selsize = Size.values()[sizeCount];
         if(sizeCount > 0){
-            System.out.println("[SYSTEM] 선택한 "+selsize+" 사이즈의 추가 금액은 "+addprice+"원 입니다.");
-            menu_price+=addprice;
+            System.out.println("[SYSTEM] 선택한 "+selsize+" 사이즈의 추가 금액은 "+add_size_price+"원 입니다.");
+            menu_price+=add_size_price;
         }
+    }
+    @Override
+    int getUnitPrice(){
+        if(size == Size.VENTI) return super.getUnitPrice() + add_size_price;
+        return super.getUnitPrice();
     }
 
 

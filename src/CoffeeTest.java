@@ -4,7 +4,7 @@ public class CoffeeTest {
         test.quantity = 3;
         test.printMenu();
 
-        Menu test2 = new Coffee(0, "아메리카das논", 203300, Size.VENTI, Drinktype.HOT, 78);
+        Menu test2 = new Coffee(0, "아메리카das논", 2200, Size.VENTI, Drinktype.HOT, 3);
         test2.quantity = 2;
         test2.printMenu();
     }
