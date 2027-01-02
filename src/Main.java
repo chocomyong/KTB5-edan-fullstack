@@ -24,13 +24,12 @@ public class Main {
         while (true) {
             while (!sc.hasNextInt()) { //int가 아니면 다시 입력, 버퍼에서 꺼내지는 않고 int면 true
                 sc.nextLine(); // 잘못 입력된 버퍼 비우기
-                System.out.print("[WARNING] 숫자로 입력해주세요( "+RESET+" : 나가기, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
+                System.out.print("[WARNING] 숫자로 입력해주세요( "+RESET+" : 초기화, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
             }
             //일단 숫자면 받고
             return_number = sc.nextInt();
             sc.nextLine();
-            // 계산 ->
-//            System.out.println(return_number+"숫자"+ORDERCOUNT);
+            // 계산하기 -> 주문건이 있어야 진행
             if(return_number == CALCULATION) {
                 if (ordercount > 0) { //주문이 한 건이라도 있으면 계산 가능
                     return CALCULATION;
@@ -42,7 +41,7 @@ public class Main {
 
             if(return_number == RESET) return RESET; // RESET
             if (return_number < min || return_number > max) {
-                System.out.print("[SYSTEM] 다시 입력해주세요( "+RESET+" : 나가기, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
+                System.out.print("[SYSTEM] 다시 입력해주세요( "+RESET+" : 초기화, "+CALCULATION+" : 계산하기, "+min+" ~ " + max + ") : ");
             } else break;
         }
         return return_number;
@@ -87,7 +86,7 @@ public class Main {
 
         for(int i=0; i<ordercount; i++){
             total += orders[i].getTotalPrice();
-            System.out.printf("%10s \t %5s원 \t %5s\n", orders[i].menu_name,  orders[i].getTotalPrice(), orders[i].quantity);
+            System.out.printf("%10s \t %5s원 \t %5s\n", orders[i].getMenuName(),  orders[i].getTotalPrice(), orders[i].getQuantity());
 
         }
         System.out.println("\n[SYSTEM] 최종 가격 : "+total+"원\n");
@@ -116,7 +115,7 @@ public class Main {
 
 
         for(Menu m : menuList){
-            System.out.printf("%2d \t %12s \t %5d원\n", m.menu_ID,  m.menu_name, m.menu_price);
+            System.out.printf("%2d \t %12s \t %5d원\n", m.getMenuID(),  m.getMenuName(), m.getUnitPrice());
 //                System.out.println(m.menu_ID + "\t" + m.menu_name + "\t\t" + m.menu_price);
         }
         while (ordercount < 10){
@@ -130,48 +129,48 @@ public class Main {
 
             // 선택한 메뉴의 기본 정보
             pickMenu = menuList[menu_id]; // 선택한 메뉴 ID의 기본으로 선택된 사이즈(GRANDE), 음료 타입(ICE) 대입 = 기본으로 체크된~
-            System.out.println("[SYSTEM] 선택한 메뉴 : " + pickMenu.menu_name );//pickMenu.toString() -> Coffee@6433a2
+            System.out.println("[SYSTEM] 선택한 메뉴 : " + pickMenu.getMenuName() );//pickMenu.toString() -> Coffee@6433a2
 
 
             // Drink CLASS
             if (pickMenu instanceof Drink) { // Drink인 경우 ICE, HOT 옵션을 제공하지 않음
                 //커피, 논커피인 경우에는 ICE, HOT 옵션 제공
-                System.out.print("[SYSTEM] " + pickMenu.menu_name + "의 ICE(0) 혹은 HOT(1) 옵션을 숫자로 선택해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
+                System.out.print("[SYSTEM] " + pickMenu.getMenuName() + "의 ICE(0) 혹은 HOT(1) 옵션을 숫자로 선택해주세요( "+RESET+" : 초기화, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
                 drinktype_id = readNumber(sc, 0, Drinktype.values().length-1);
                 if(isReset(drinktype_id)) continue;
 
                 // ICE, HOT 타입 초기화
                 drinkType = Drinktype.values()[drinktype_id];
 
-                System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1))( "+RESET+" : 뒤로가기, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
+                System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1))( "+RESET+" : 초기화, "+CALCULATION+": 계산하기, 0 ~ 1) : ");
                 drinksize = readNumber(sc, 0, Drink.maxSize);
                 if(isReset(drinksize)) continue;
 
                 if (pickMenu instanceof Coffee) {
-                    System.out.print("[SYSTEM] 샷 추가 옵션을 입력해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+" : 계산하기, 0 ~ 4 ) : ");
+                    System.out.print("[SYSTEM] 샷 추가 옵션을 입력해주세요( "+RESET+" : 초기화, "+CALCULATION+" : 계산하기, 0 ~ 4 ) : ");
                     shotcount = readNumber(sc, 0, Coffee.maxShot);
                     if(isReset(shotcount)) continue;
 
 //                  Coffee(int menu_ID,String menu_name,int menu_price,Size size,Drinktype drinktype,int shotCount)
-                    current_order = new Coffee(pickMenu.menu_ID, pickMenu.menu_name, pickMenu.menu_price, Size.values()[drinksize],drinkType, shotcount);
+                    current_order = new Coffee(pickMenu.getMenuID(), pickMenu.getMenuName(), pickMenu.getMenuPrice(), Size.values()[drinksize],drinkType, shotcount);
 
                 }else if(pickMenu instanceof Noncoffee){
 //                  Noncoffee(int menu_ID, String menu_name, int menu_price, Size size, Drinktype drinktype)
-                    current_order = new Noncoffee(pickMenu.menu_ID, pickMenu.menu_name, pickMenu.menu_price, Size.values()[drinksize], drinkType);
+                    current_order = new Noncoffee(pickMenu.getMenuID(), pickMenu.getMenuName(), pickMenu.getMenuPrice(), Size.values()[drinksize], drinkType);
                 }else{continue;}
             } else if(pickMenu instanceof Dessert){
-                current_order = new Dessert(pickMenu.menu_ID,pickMenu.menu_name, pickMenu.menu_price);
+                current_order = new Dessert(pickMenu.getMenuID(),pickMenu.getMenuName(), pickMenu.getMenuPrice());
             }else{
                 System.out.println("[SYSTEM] 판매하는 상품이 아닙니다.");
                 continue; // 추후 다른 상품(Ex, 굿즈? ) 추가 시
             }
 
             //Drink(Coffee, Non Coffee) Class, Desert Class 공통
-            System.out.print("[SYSTEM] 수량을 입력해주세요( "+RESET+" : 뒤로가기, "+CALCULATION+" : 계산하기, 1 ~ 10) : ");
+            System.out.print("[SYSTEM] 수량을 입력해주세요( "+RESET+" : 초기화, "+CALCULATION+" : 계산하기, 1 ~ 10) : ");
             menuordercount = readNumber(sc, 1, Menu.maxMenu);
             if(isReset(menuordercount)) continue;
 
-            current_order.quantity = menuordercount;
+            current_order.setQuantity(menuordercount);
 //            current_order.printMenu(); //test print
             Mymenu[ordercount] = current_order;
 
@@ -183,47 +182,13 @@ public class Main {
 
         for(int i=0; i<ordercount; i++){
             caltotal += Mymenu[i].getTotalPrice();
-            System.out.printf("%2d \t %12s \t %5d원\n", (i+1),  Mymenu[i].menu_name, Mymenu[i].getTotalPrice());
+            Mymenu[i].printMenu();
+            //System.out.printf("%2d \t %12s \t %5d원\n", (i+1),  Mymenu[i].getMenuName(), Mymenu[i].getTotalPrice());
         }
         System.out.println("[SYSTEM] 결제 금액은 "+caltotal+"원 입니다.");
     }
 
 }
-
-//        System.out.println("[안녕하세요. Edan's Coffee입니다.]");
-//        if(menu_id==1){
-//            //아메리카노가 1번
-//            price = 3000;
-//            menu_name = "아메리카노";
-//            menu = new Coffee(menu_id, menu_name, price);
-//            System.out.println(menu_name +" "+ price);
-//            menu.printMenu();
-//        }
-
-//        Menu menu;
-//        while(flag[0]){
-//            System.out.print("원하시는 옵션을 선택해주세요.\n뒤로가기(1) or 처음으로(2) or 매장(3) OR 포장(4) : ");
-//            eat_type = sc.nextInt(); sc.nextLine(); // 매장 OR 포장 고르기
-//
-//            switch (eat_type){
-////                case 1: System.out.println("뒤로가기"); continue;
-//                case 2:
-//                    System.out.println("처음으로");
-//                    continue;
-//
-//                case 3:
-//                    System.out.println("매장 선택");
-//
-//                case 4:
-//                    System.out.println("포장 선택");
-//
-//
-//
-//            }
-//
-//        }
-//        menu_type = sc.nextInt(); sc.nextLine(); // 메뉴 고르기
-
 
 
 

@@ -19,11 +19,11 @@ public class Drink extends Menu {
 
     @Override
     void printMenu() {
-        System.out.println("[SYSTEM] 메뉴 : " + menu_name
+        System.out.println("[SYSTEM] 메뉴 : " + getMenuName()
                 + " | 가격 : " + getTotalPrice()
                 + " | 옵션 : " + drinktype
                 + " | 사이즈 : " + size
-                + " | 수량 : " + quantity);
+                + " | 수량 : " + getQuantity());
     }
     @Override
     int getUnitPrice(){
