@@ -25,7 +25,6 @@ public class OverrideTest {
             return super.getPrice() + 500;
         }
     }
-
     public static void main(String[] args) {
         Burger b = new CheeseBurger();             // 실험 2에서 바꿀 곳
 

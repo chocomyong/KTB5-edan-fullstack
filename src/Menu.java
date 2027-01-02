@@ -16,17 +16,19 @@ public class Menu {
         this.menu_name = menu_name;
         this.menu_price = menu_price;
     }
-    // calculcate menu order count
-    void calMenuCount(int menucount){
-        menu_price*=menucount;
-    }
 
     void printMenu() {
-        System.out.println("주문하신 메뉴는 : " + menu_name + "\n가격은 : " + getTotalPrice() + "\n");
+        System.out.println("[SYSTEM] 메뉴 : " + menu_name
+                + " | 가격 : " + getTotalPrice()
+                + " | 수량 : " + quantity);
     }
+
+    // 단위 메뉴 가격
     int getUnitPrice(){
         return menu_price;
     }
+
+    // 옵션 적용한 단위 메뉴 총 가격
     int getTotalPrice(){
         return getUnitPrice() * quantity;
     }

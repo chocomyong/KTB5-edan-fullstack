@@ -6,27 +6,17 @@ public class Coffee extends Drink {
 
     Coffee(int menu_ID, String menu_name, int menu_price, Size size, Drinktype drinktype, int shotCount) {
         super(menu_ID, menu_name, menu_price, size, drinktype);
-        this.shotCount = shotCount;
+        this
+                .shotCount = shotCount;
     }
-
     @Override
     void printMenu() {
-        System.out.println("[SYSTEM] 주문하신 메뉴는 : " + menu_name
-                + "\n가격 : " + getTotalPrice()
-                + "\n샷 추가 : " + shotCount
-                + "\n사이즈 : " + size
-                + "\n수량 : " + quantity);
-    }
-
-    // calculcate shot
-    void calShot(int shotCount) {
-        if (shotCount > 0) { // 추가된 샷이 있다면
-            menu_price = menu_price + shotCount * shotprice;
-            System.out.println("[SYSTEM] 추가된 샷 계산 : " + menu_price + "원 ");
-
-        } else {
-            System.out.println("[SYSTEM] 추가된 샷 없음");
-        }
+        System.out.println("[SYSTEM] 메뉴 : " + menu_name
+                + " | 가격 : " + getTotalPrice()
+                + " | 옵션 : " + drinktype
+                + " | 사이즈 : " + size
+                + " | 수량 : " + quantity
+                + " | 샷 추가 : " + shotCount);
     }
 
     // Coffee -> Drink -> Mneu
@@ -34,4 +24,17 @@ public class Coffee extends Drink {
     int getUnitPrice(){
         return super.getUnitPrice() + (shotCount * shotprice);
     }
+
+//    // calculcate shot
+//    void calShot(int shotCount) {
+//        if (shotCount > 0) { // 추가된 샷이 있다면
+//            menu_price = menu_price + shotCount * shotprice;
+//            System.out.println("[SYSTEM] 추가된 샷 계산 : " + menu_price + "원 ");
+//
+//        } else {
+//            System.out.println("[SYSTEM] 추가된 샷 없음");
+//        }
+//    }
+
+
 }

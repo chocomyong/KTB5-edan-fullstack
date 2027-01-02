@@ -16,13 +16,14 @@ public class Drink extends Menu {
         this.size = size;
         this.drinktype = drinktype;
     }
-    // calculcate size
-    void calSize(int sizeCount){
-        Size selsize = Size.values()[sizeCount];
-        if(sizeCount > 0){
-            System.out.println("[SYSTEM] 선택한 "+selsize+" 사이즈의 추가 금액은 "+add_size_price+"원 입니다.");
-            menu_price+=add_size_price;
-        }
+
+    @Override
+    void printMenu() {
+        System.out.println("[SYSTEM] 메뉴 : " + menu_name
+                + " | 가격 : " + getTotalPrice()
+                + " | 옵션 : " + drinktype
+                + " | 사이즈 : " + size
+                + " | 수량 : " + quantity);
     }
     @Override
     int getUnitPrice(){
