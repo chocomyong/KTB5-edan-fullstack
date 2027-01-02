@@ -6,6 +6,13 @@ import java.util.Scanner;
 
 public class Main {
 
+    static boolean isReset(int reset){
+        if(reset == RESET) {
+            System.out.println("[SYSTEM] 초기화 되었습니다.");
+            return true;
+        }else return false;
+    }
+
     // 반복되는 입력 부분 공통 로직으로 통합
     static int readNumber(Scanner sc, int min, int max){
         int return_number;
@@ -27,6 +34,7 @@ public class Main {
 
     }
     static final int RESET = -1;
+    static final int calculation = -2;
     static final Menu[] menuList = {
             new Coffee(0, "아메리카노",    2000, Size.GRANDE, Drinktype.ICE, 0),  //1
             new Coffee(1, "카페 라떼",     3000, Size.GRANDE, Drinktype.ICE, 0),  //2
@@ -55,7 +63,7 @@ public class Main {
 
         int drinktype_id = 0;
         int shotcount = 0;
-        int drinksize = 0;
+        int drinksize = 0; // GRANDE, VENTI
         Drinktype drinkType; // enum ICE or HOT
 
 
@@ -71,9 +79,9 @@ public class Main {
 
         while (ordercount < 10){
             // 메뉴 선택 UI
-            System.out.print("\n[SYSTEM] 원하는 메뉴를 선택해주세요 : ");
+            System.out.print("\n[SYSTEM] 원하는 옵션을 선택해주세요.\n( "+RESET+" : 나가기, "+calculation+": 계산하기, 0 ~ "+(menuList.length-1)+" : 메뉴 ) : ");
             menu_id = readNumber(sc, 0, (menuList.length)-1);
-            if(menu_id == RESET) continue;
+            if(isReset(menu_id)) continue;
 
             // 선택한 메뉴의 기본 정보
             Menu pickMenu = menuList[menu_id]; // 선택한 메뉴 ID의 기본으로 선택된 사이즈(GRANDE), 음료 타입(ICE) 대입 = 기본으로 체크된~
@@ -83,55 +91,68 @@ public class Main {
                 //커피, 논커피인 경우에는 ICE, HOT 옵션 제공
                 System.out.print("[SYSTEM] " + pickMenu.menu_name + "의 ICE(0) 혹은 HOT(1)을 숫자로 선택해주세요 : ");
                 drinktype_id = readNumber(sc, 0, Drinktype.values().length-1);
-                if(drinktype_id == RESET) continue;
+                if(isReset(drinktype_id)) continue;
 
 
                 // ICE, HOT 타입 초기화
                 drinkType = Drinktype.values()[drinktype_id];
-//            drinkType = (drinkType.values())[drinktype_id];
+
+                System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1)) : ");
+                drinksize = readNumber(sc, 0, Drink.maxSize);
+                if(isReset(drinksize)) continue;
 
                 if (pickMenu instanceof Coffee) {
-                    System.out.print("[SYSTEM] "+drinkType+" "+pickMenu.menu_name+"의 샷 추가 옵션을 입력해주세요(0 ~ 4) : ");
+                    System.out.print("[SYSTEM] 샷 추가 옵션을 입력해주세요(0 ~ 4) : ");
                     shotcount = readNumber(sc, 0, Coffee.maxShot);
-                    if(shotcount == RESET) continue;
-//                System.out.println("[SYSTEM] "+drinkType+" "+pickMenu.menu_name+"에 "+ shotcount +" 샷이 추가되었습니다(0 ~ 4) : ");
+                    if(isReset(shotcount)) continue;
 
-
-                    System.out.print("[SYSTEM] "+drinkType+" "+pickMenu.menu_name+"의 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1)) : ");
-                    drinksize = readNumber(sc, 0, Drink.maxSize);
-                    if(drinksize == RESET) continue;
-
-                    System.out.print("[SYSTEM] "+drinkType+" "+pickMenu.menu_name+"의 수량을 입력해주세요(1 ~ 10) : ");
+                    System.out.print("[SYSTEM] 수량을 입력해주세요(1 ~ 10) : ");
                     menuordercount = readNumber(sc, 1, Menu.maxMenu);
-                    if(menuordercount == RESET) {
-                        System.out.println("[SYSTEM] 초기화 되었습니다.");
-                        continue;
-                    }
+                    if(isReset(menuordercount)) continue;
 
-                    ((Coffee) pickMenu).calShot(shotcount);
-                    ((Coffee) pickMenu).calSize(drinksize);
-                    (pickMenu).calMenuCount(menuordercount);
 
-                    Mymenu[ordercount] = pickMenu;
+//                    Coffee(int menu_ID,String menu_name,int menu_price,Size size,Drinktype drinktype,int shotCount)
+                    Coffee newCoffee = new Coffee( pickMenu.menu_ID, pickMenu.menu_name, pickMenu.menu_price, Size.values()[drinksize],drinkType, shotcount);
+                    newCoffee.quantity = menuordercount;
+
+                    Mymenu[ordercount] = newCoffee; // 커피 객체를 내 주문 메뉴 테이블에 대입
                     Mymenu[ordercount].printMenu();
-                    System.out.println("[SYSTEM] "+Mymenu[ordercount].menu_name+"가 추가되었습니다.");
+
+//                    ((Coffee) pickMenu).calShot(shotcount);
+//                    ((Coffee) pickMenu).calSize(drinksize);
+//                    (pickMenu).calMenuCount(menuordercount);
+//
+//                    Mymenu[ordercount] = pickMenu;
+//                    Mymenu[ordercount].printMenu();
+//                    System.out.println("[SYSTEM] "+Mymenu[ordercount].menu_name+"가 추가되었습니다.");
                     ordercount++; // 해당 주문 수량 증가
 
 
 
                 }else if (pickMenu instanceof Noncoffee){
 
-                    System.out.print("[SYSTEM] "+Drinktype.values()[drinktype_id]+" "+pickMenu.menu_name+"의 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1)) : ");
-                    drinksize = readNumber(sc, 0, 2);
+                    System.out.print("[SYSTEM] 사이즈를 입력해주세요(GRANDE(0) ~ VENTI(1)) : ");
+                    drinksize = readNumber(sc, 0, Drink.maxSize);
+                    if(isReset(drinksize)) continue;
 
-                    System.out.print("[SYSTEM] "+Drinktype.values()[drinktype_id]+" "+pickMenu.menu_name+"의 수량을 입력해주세요(1 ~ 10) : ");
-                    menuordercount = readNumber(sc, 1, 11);
+                    System.out.print("[SYSTEM] 수량을 입력해주세요(1 ~ 10) : ");
+                    menuordercount = readNumber(sc, 1, Menu.maxMenu);
+                    if(isReset(menuordercount)) continue;
 
-                    ((Noncoffee) pickMenu).calSize(drinksize);
-                    ((Noncoffee) pickMenu).calMenuCount(menuordercount);
+//                    Noncoffee(
+//                    int menu_ID,
+//                    String menu_name,
+//                    int menu_price,
+//                    Size size,
+//                    Drinktype drinktype)
+                    //Drinktype.values()[drinktype_id]
+                    Noncoffee newNoncoffee = new Noncoffee(pickMenu.menu_ID, pickMenu.menu_name, pickMenu.menu_price, Size.values()[drinksize], drinkType );
+                    newNoncoffee.quantity = menuordercount;
+                    newNoncoffee.printMenu();
 
-                    Mymenu[ordercount] = pickMenu;
-                    System.out.println("[SYSTEM] "+Mymenu[ordercount].menu_price);
+                    Mymenu[ordercount] = newNoncoffee;
+
+
                     ordercount++; // 해당 주문 수량 증가
                 }
 
